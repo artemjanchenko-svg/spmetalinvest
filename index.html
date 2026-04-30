@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SP METALINVEST | Ultra Premium Engineering & Construction</title>
+  <meta name="description" content="SP METALINVEST — ultra premium industrial engineering, steel structures, reconstruction and infrastructure protection." />
+
+  <style>
+    :root {
+      --navy: #041426;
+      --navy2: #071f3a;
+      --blue: #0057B8;
+      --blue2: #00A3FF;
+      --cyan: #73D7FF;
+      --steel: #5A6673;
+      --muted: #7B8A99;
+      --ice: #F3F9FF;
+      --line: rgba(185, 216, 239, .75);
+      --white: #fff;
+      --glass: rgba(255,255,255,.10);
+      --shadow: 0 32px 90px rgba(0, 42, 90, .22);
+      --radius: 34px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Manrope, Arial, sans-serif;
+      color: var(--navy);
+      background: #fff;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1240px, calc(100% - 44px)); margin: 0 auto; }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: .035;
+      background-image:
+        radial-gradient(circle at 25% 25%, #000 1px, transparent 1px),
+        radial-gradient(circle at 75% 75%, #000 1px, transparent 1px);
+      background-size: 4px 4px;
+    }
+
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 45%, #0A3B72, var(--navy) 65%);
+      display: grid;
+      place-items: center;
+      transition: .7s ease;
+      color: white;
+    }
+    .preloader.hide { opacity: 0; visibility: hidden; }
+    .preloader-logo {
+      text-align: center;
+      animation: loaderPulse 1.45s infinite ease-in-out;
+    }
+    .preloader-logo b {
+      display: block;
+      font-size: clamp(36px, 5vw, 72px);
+      letter-spacing: .05em;
+      background: linear-gradient(90deg, #fff, var(--cyan), #fff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .preloader-logo span {
+      display: block;
+      margin-top: 12px;
+      font-size: 12px;
+      letter-spacing: .35em;
+      color: rgba(255,255,255,.72);
+    }
+    @keyframes loaderPulse {
+      50% { opacity: .55; transform: scale(.97); }
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--navy), #082C52);
+      color: rgba(255,255,255,.82);
+      font-size: 13px;
+      position: relative;
+      z-index: 100;
+    }
+    .topbar-inner {
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .topbar strong { color: var(--cyan); }
+
+    .lang {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .lang button {
+      border: 1px solid rgba(255,255,255,.28);
+      background: rgba(255,255,255,.06);
+      color: white;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .lang button.active {
+      background: white;
+      color: var(--navy);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255,255,255,.84);
+      backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(216,232,246,.9);
+    }
+    .nav {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      min-width: 260px;
+    }
+    .brand-mark {
+      width: 66px;
+      height: 48px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 950;
+      font-size: 25px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.18), transparent 40%),
+        linear-gradient(135deg, var(--blue), #002D66);
+      box-shadow: 0 18px 38px rgba(0,87,184,.28);
+    }
+    .brand-text b {
+      display: block;
+      line-height: 1;
+      font-size: 20px;
+      letter-spacing: .04em;
+      background: linear-gradient(90deg, var(--blue), #384653);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .brand-text span {
+      display: block;
+      margin-top: 6px;
+      font-size: 10px;
+      letter-spacing: .25em;
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-weight: 850;
+      color: #153553;
+    }
+    .menu a {
+      position: relative;
+      font-size: 14px;
+      letter-spacing: .02em;
+    }
+    .menu a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -11px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--blue2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: .25s ease;
+    }
+    .menu a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: white;
+      font-weight: 900;
+      box-shadow: 0 14px 35px rgba(4,20,38,.18);
+    }
+    .burger {
+      display: none;
+      border: 0;
+      background: var(--navy);
+      color: white;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--line);
+      padding: 0 0 18px;
+    }
+    .mobile-menu.show { display: block; }
+    .mobile-menu a {
+      display: block;
+      padding: 14px 0;
+      font-weight: 900;
+      color: var(--navy);
+      border-bottom: 1px solid rgba(216,232,246,.7);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 850px;
+      overflow: hidden;
+      color: white;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(4,20,38,.96) 0%, rgba(4,20,38,.82) 42%, rgba(4,20,38,.35) 72%, rgba(4,20,38,.18) 100%),
+        url("https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=2600&q=90");
+      background-size: cover;
+      background-position: center;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 76% 24%, rgba(0,163,255,.35), transparent 26%),
+        radial-gradient(circle at 12% 78%, rgba(115,215,255,.16), transparent 26%),
+        linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+      background-size: auto, auto, 62px 62px, 62px 62px;
+      animation: gridFlow 18s linear infinite;
+    }
+    @keyframes gridFlow {
+      to { background-position: 0 0, 0 0, 62px 62px, 62px 62px; }
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 160px;
+      background: linear-gradient(transparent, white);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(820px, 100%);
+      padding: 95px 0 210px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.22);
+      backdrop-filter: blur(16px);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+    }
+    .kicker i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 22px var(--cyan);
+    }
+    h1 {
+      margin: 0 0 28px;
+      font-size: clamp(48px, 7vw, 98px);
+      line-height: .9;
+      letter-spacing: -.075em;
+    }
+    .hero-lead {
+      font-size: 21px;
+      line-height: 1.65;
+      color: rgba(255,255,255,.86);
+      width: min(690px, 100%);
+      margin: 0 0 38px;
+    }
+    .actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 58px;
+      padding: 0 28px;
+      border-radius: 999px;
+      font-weight: 950;
+      transition: .25s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--blue), var(--blue2));
+      color: white;
+      box-shadow: 0 22px 50px rgba(0, 113, 210, .38);
+    }
+    .btn.glass {
+      color: white;
+      border: 1px solid rgba(255,255,255,.28);
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(16px);
+    }
+    .btn.dark {
+      color: white;
+      background: var(--navy);
+      box-shadow: 0 18px 44px rgba(4,20,38,.2);
+    }
+
+    .hero-panel {
+      position: absolute;
+      left: 50%;
+      bottom: 34px;
+      transform: translateX(-50%);
+      z-index: 3;
+      width: min(1240px, calc(100% - 44px));
+      display: grid;
+      grid-template-columns: 1.15fr repeat(4, 1fr);
+      overflow: hidden;
+      border-radius: 30px;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .hero-panel-title {
+      padding: 28px;
+      background:
+        linear-gradient(135deg, rgba(0,87,184,.10), rgba(0,163,255,.04));
+      border-right: 1px solid var(--line);
+    }
+    .hero-panel-title b {
+      display: block;
+      color: var(--navy);
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .hero-panel-title span {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .metric {
+      padding: 28px;
+      border-right: 1px solid var(--line);
+    }
+    .metric:last-child { border-right: 0; }
+    .metric b {
+      display: block;
+      font-size: 36px;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .metric span {
+      color: #33495D;
+      font-weight: 850;
+      line-height: 1.3;
+    }
+
+    section { padding: 115px 0; }
+    .eyebrow {
+      margin: 0 0 16px;
+      font-size: 13px;
+      font-weight: 950;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    h2 {
+      margin: 0 0 22px;
+      font-size: clamp(34px, 4.5vw, 64px);
+      line-height: .98;
+      letter-spacing: -.06em;
+    }
+    p {
+      color: var(--muted);
+      line-height: 1.76;
+      font-size: 17px;
+    }
+    .section-head {
+      max-width: 800px;
+      margin-bottom: 50px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .visual {
+      min-height: 560px;
+      border-radius: 42px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+      background:
+        linear-gradient(rgba(0,45,90,.06), rgba(0,45,90,.30)),
+        url("https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1700&q=90");
+      background-size: cover;
+      background-position: center;
+    }
+    .visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 45px 45px;
+    }
+    .visual-card {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 26px;
+      z-index: 2;
+      padding: 26px;
+      border-radius: 28px;
+      background: rgba(255,255,255,.90);
+      border: 1px solid rgba(255,255,255,.8);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 20px 48px rgba(0,45,90,.18);
+    }
+    .visual-card b {
+      display: block;
+      color: var(--blue);
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+    .visual-card span {
+      color: var(--muted);
+      line-height: 1.55;
+      display: block;
+    }
+
+    .signature {
+      margin-top: 28px;
+      padding: 24px;
+      border-radius: 24px;
+      background: var(--ice);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .signature div b {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .signature div span {
+      color: var(--muted);
+    }
+
+    .dark-section {
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(0,163,255,.25), transparent 28%),
+        radial-gradient(circle at 12% 80%, rgba(115,215,255,.10), transparent 28%),
+        linear-gradient(135deg, var(--navy), #082C52 70%, #063D76);
+    }
+    .dark-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .dark-section .container { position: relative; z-index: 2; }
+    .dark-section .eyebrow { color: var(--cyan); }
+    .dark-section h2 { color: white; }
+    .dark-section p { color: rgba(255,255,255,.72); }
+
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .solution-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 330px;
+      padding: 30px;
+      border-radius: 30px;
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.13);
+      backdrop-filter: blur(16px);
+      transition: .28s ease;
+    }
+    .solution-card:hover {
+      transform: translateY(-9px);
+      background: rgba(255,255,255,.12);
+    }
+    .solution-card::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(115,215,255,.18), transparent 70%);
+    }
+    .solution-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: white;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+      font-size: 23px;
+      margin-bottom: 28px;
+    }
+    .solution-card h3 {
+      color: white;
+      margin: 0 0 14px;
+      font-size: 23px;
+      line-height: 1.12;
+    }
+    .solution-card p {
+      font-size: 15px;
+      line-height: 1.68;
+    }
+
+    .projects {
+      background:
+        linear-gradient(180deg, white, var(--ice));
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 24px;
+    }
+    .project-large,
+    .project-small {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      min-height: 520px;
+      box-shadow: var(--shadow);
+      background-size: cover;
+      background-position: center;
+    }
+    .project-large {
+      background-image:
+        linear-gradient(180deg, rgba(4,20,38,.10), rgba(4,20,38,.88)),
+        url("https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1800&q=90");
+    }
+    .project-side {
+      display: grid;
+      gap: 24px;
+    }
+    .project-small {
+      min-height: 248px;
+    }
+    .ps1 {
+      background-image:
+        linear-gradient(180deg, rgba(4,20,38,.05), rgba(4,20,38,.84)),
+        url("https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1500&q=90");
+    }
+    .ps2 {
+      background-image:
+        linear-gradient(180deg, rgba(4,20,38,.05), rgba(4,20,38,.84)),
+        url("https://images.unsplash.com/photo-1485083269755-a7b559a4fe5e?auto=format&fit=crop&w=1500&q=90");
+    }
+    .project-content {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 32px;
+      color: white;
+    }
+    .project-content b {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(0,163,255,.18);
+      border: 1px solid rgba(255,255,255,.2);
+      color: var(--cyan);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .project-content h3 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      letter-spacing: -.03em;
+    }
+    .project-content p {
+      color: rgba(255,255,255,.74);
+      margin: 0;
+      font-size: 15px;
+      max-width: 560px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      counter-reset: step;
+    }
+    .step {
+      padding: 26px;
+      border-radius: 28px;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 48px rgba(0,45,90,.08);
+      transition: .25s ease;
+    }
+    .step:hover { transform: translateY(-6px); }
+    .step b {
+      display: block;
+      font-size: 32px;
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+    .step h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+    }
+    .step p {
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .capabilities {
+      background: var(--ice);
+    }
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .cap {
+      padding: 30px;
+      border-radius: 30px;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 48px rgba(0,45,90,.07);
+    }
+    .cap h3 {
+      margin: 0 0 12px;
+      font-size: 23px;
+    }
+    .cap p {
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .contact-wrap {
+      padding: 0 0 115px;
+      background: linear-gradient(180deg, var(--ice), white);
+    }
+    .contact-box {
+      border-radius: 44px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      background:
+        linear-gradient(90deg, rgba(4,20,38,.96), rgba(4,20,38,.78)),
+        url("https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=2200&q=90");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      box-shadow: var(--shadow);
+    }
+    .contact-main {
+      padding: 72px;
+    }
+    .contact-main h2 { color: white; }
+    .contact-main p {
+      color: rgba(255,255,255,.76);
+      font-size: 18px;
+    }
+    .contact-card {
+      margin: 24px;
+      border-radius: 32px;
+      padding: 36px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(18px);
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .contact-row {
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+    .contact-row:last-of-type { border-bottom: 0; }
+    .contact-row b {
+      display: block;
+      color: var(--cyan);
+      font-size: 13px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .contact-row span {
+      color: white;
+      font-weight: 750;
+    }
+    .contact-card .btn { margin-top: 26px; width: 100%; }
+
+    footer {
+      background: var(--navy);
+      color: white;
+      padding: 46px 0;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    footer b {
+      font-size: 20px;
+      letter-spacing: .04em;
+    }
+    footer p {
+      color: rgba(255,255,255,.62);
+      margin: 6px 0 0;
+      font-size: 14px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: .85s cubic-bezier(.2,.8,.2,1);
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    .float {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      50% { transform: translateY(-10px); }
+    }
+
+    @media (max-width: 1080px) {
+      .menu, .nav-cta { display: none; }
+      .burger { display: block; }
+      .hero-panel {
+        grid-template-columns: 1fr 1fr;
+        bottom: 24px;
+      }
+      .hero-panel-title {
+        grid-column: 1 / -1;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .solutions-grid,
+      .process-grid,
+      .cap-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .split,
+      .project-grid,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+      .hero-content {
+        padding-bottom: 360px;
+      }
+    }
+
+    @media (max-width: 660px) {
+      .container { width: min(100% - 24px, 1240px); }
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 0;
+      }
+      .nav { height: 78px; }
+      .brand { min-width: auto; }
+      .brand-mark {
+        width: 54px;
+        height: 42px;
+        font-size: 21px;
+      }
+      .brand-text b { font-size: 15px; }
+      .brand-text span { display: none; }
+      .hero {
+        min-height: auto;
+      }
+      .hero-content {
+        padding: 64px 0 520px;
+      }
+      h1 {
+        font-size: 43px;
+      }
+      .hero-lead {
+        font-size: 17px;
+      }
+      .hero-panel {
+        grid-template-columns: 1fr;
+        border-radius: 24px;
+      }
+      .metric {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 20px;
+      }
+      .metric:last-child { border-bottom: 0; }
+      section { padding: 76px 0; }
+      .solutions-grid,
+      .process-grid,
+      .cap-grid {
+        grid-template-columns: 1fr;
+      }
+      .visual { min-height: 430px; border-radius: 30px; }
+      .signature { grid-template-columns: 1fr; }
+      .project-large, .project-small { min-height: 360px; }
+      .contact-main, .contact-card { padding: 30px; }
+      .contact-card { margin: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+
+  <div class="preloader">
+    <div class="preloader-logo">
+      <b data-en="SP METALINVEST" data-ua="СП МЕТАЛІНВЕСТ">SP METALINVEST</b>
+      <span data-en="ENGINEERING & CONSTRUCTION" data-ua="ІНЖИНІРИНГ ТА БУДІВНИЦТВО">ENGINEERING & CONSTRUCTION</span>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <strong data-en="UAE-oriented" data-ua="Міжнародний напрям">UAE-oriented</strong>
+        <span data-en=" industrial engineering, steel structures and critical infrastructure delivery"
+              data-ua=" промисловий інжиніринг, металоконструкції та критична інфраструктура">
+          industrial engineering, steel structures and critical infrastructure delivery
+        </span>
+      </div>
+      <div class="lang">
+        <button class="active" data-set-lang="en">EN</button>
+        <button data-set-lang="ua">UA</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-mark" data-en="SP" data-ua="СП">SP</div>
+        <div class="brand-text">
+          <b data-en="SP METALINVEST" data-ua="СП МЕТАЛІНВЕСТ">SP METALINVEST</b>
+          <span data-en="ENGINEERING & CONSTRUCTION" data-ua="ІНЖИНІРИНГ ТА БУДІВНИЦТВО">ENGINEERING & CONSTRUCTION</span>
+        </div>
+      </a>
+
+      <nav class="menu">
+        <a href="#company" data-en="Company" data-ua="Компанія">Company</a>
+        <a href="#solutions" data-en="Solutions" data-ua="Рішення">Solutions</a>
+        <a href="#projects" data-en="Projects" data-ua="Проєкти">Projects</a>
+        <a href="#process" data-en="Process" data-ua="Процес">Process</a>
+        <a href="#contact" data-en="Contact" data-ua="Контакти">Contact</a>
+      </nav>
+
+      <a class="nav-cta" href="#contact" data-en="Request proposal" data-ua="Надіслати запит">Request proposal</a>
+      <button class="burger" aria-label="Menu">☰</button>
+    </div>
+
+    <div class="container mobile-menu">
+      <a href="#company" data-en="Company" data-ua="Компанія">Company</a>
+      <a href="#solutions" data-en="Solutions" data-ua="Рішення">Solutions</a>
+      <a href="#projects" data-en="Projects" data-ua="Проєкти">Projects</a>
+      <a href="#process" data-en="Process" data-ua="Процес">Process</a>
+      <a href="#contact" data-en="Contact" data-ua="Контакти">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content reveal">
+          <div class="kicker"><i></i><span data-en="Engineering for strategic facilities" data-ua="Інжиніринг для стратегічних об’єктів">Engineering for strategic facilities</span></div>
+          <h1 data-en="Ultra-reliable construction systems for industrial and critical infrastructure"
+              data-ua="Надійні будівельні системи для промислової та критичної інфраструктури">
+            Ultra-reliable construction systems for industrial and critical infrastructure
+          </h1>
+          <p class="hero-lead"
+             data-en="SP METALINVEST delivers steel structures, reconstruction, industrial construction and protective infrastructure solutions for energy, heavy industry and strategic assets."
+             data-ua="СП МЕТАЛІНВЕСТ виконує металоконструкції, реконструкцію, промислове будівництво та захисні інфраструктурні рішення для енергетики, важкої промисловості й стратегічних активів.">
+            SP METALINVEST delivers steel structures, reconstruction, industrial construction and protective infrastructure solutions for energy, heavy industry and strategic assets.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#solutions" data-en="Explore capabilities →" data-ua="Переглянути можливості →">Explore capabilities →</a>
+            <a class="btn glass" href="#projects" data-en="View sectors" data-ua="Переглянути напрями">View sectors</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panel reveal">
+        <div class="hero-panel-title">
+          <b data-en="Integrated delivery model" data-ua="Інтегрована модель реалізації">Integrated delivery model</b>
+          <span data-en="Engineering, procurement, fabrication, logistics and installation under a single coordination system."
+                data-ua="Інжиніринг, закупівлі, виготовлення, логістика та монтаж в єдиній системі координації.">
+            Engineering, procurement, fabrication, logistics and installation under a single coordination system.
+          </span>
+        </div>
+        <div class="metric"><b>01</b><span data-en="Steel structures" data-ua="Металоконструкції">Steel structures</span></div>
+        <div class="metric"><b>02</b><span data-en="Industrial construction" data-ua="Промислове будівництво">Industrial construction</span></div>
+        <div class="metric"><b>03</b><span data-en="Reconstruction" data-ua="Реконструкція">Reconstruction</span></div>
+        <div class="metric"><b>04</b><span data-en="Infrastructure protection" data-ua="Захист інфраструктури">Infrastructure protection</span></div>
+      </div>
+    </section>
+
+    <section id="company">
+      <div class="container split">
+        <div class="visual reveal float">
+          <div class="visual-card">
+            <b data-en="Industrial-grade execution" data-ua="Промисловий рівень виконання">Industrial-grade execution</b>
+            <span data-en="From technical concept to controlled site installation."
+                  data-ua="Від технічної концепції до контрольованого монтажу на майданчику.">
+              From technical concept to controlled site installation.
+            </span>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <p class="eyebrow" data-en="Company" data-ua="Компанія">Company</p>
+          <h2 data-en="A serious engineering partner for complex industrial works"
+              data-ua="Серйозний інженерний партнер для складних промислових робіт">
+            A serious engineering partner for complex industrial works
+          </h2>
+          <p data-en="SP METALINVEST is positioned as an international engineering and construction contractor focused on industrial facilities, energy infrastructure, steel structures, reconstruction and strategic protection works."
+             data-ua="СП МЕТАЛІНВЕСТ позиціонується як міжнародний інжинірингово-будівельний підрядник, орієнтований на промислові об’єкти, енергетичну інфраструктуру, металоконструкції, реконструкцію та стратегічні захисні роботи.">
+            SP METALINVEST is positioned as an international engineering and construction contractor focused on industrial facilities, energy infrastructure, steel structures, reconstruction and strategic protection works.
+          </p>
+          <p data-en="The company combines technical management, practical construction experience and reliable execution discipline for projects where safety, deadlines and quality control are essential."
+             data-ua="Компанія поєднує технічне управління, практичний будівельний досвід та дисципліну виконання для проєктів, де критично важливі безпека, строки та контроль якості.">
+            The company combines technical management, practical construction experience and reliable execution discipline for projects where safety, deadlines and quality control are essential.
+          </p>
+
+          <div class="signature">
+            <div>
+              <b data-en="Director" data-ua="Директор">Director</b>
+              <span data-en="Viacheslav Kovalchuk" data-ua="Ковальчук Вячеслав">Viacheslav Kovalchuk</span>
+            </div>
+            <div>
+              <b data-en="Brand line" data-ua="Напрям бренду">Brand line</b>
+              <span data-en="Engineering & Construction" data-ua="Інжиніринг та будівництво">Engineering & Construction</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="solutions" class="dark-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-en="Solutions" data-ua="Рішення">Solutions</p>
+          <h2 data-en="Engineering, fabrication and construction for high-responsibility facilities"
+              data-ua="Інжиніринг, виготовлення та будівництво для об’єктів підвищеної відповідальності">
+            Engineering, fabrication and construction for high-responsibility facilities
+          </h2>
+          <p data-en="A complete set of services for industrial and infrastructure projects — from technical coordination to final installation."
+             data-ua="Повний комплекс послуг для промислових та інфраструктурних проєктів — від технічної координації до фінального монтажу.">
+            A complete set of services for industrial and infrastructure projects — from technical coordination to final installation.
+          </p>
+        </div>
+
+        <div class="solutions-grid">
+          <article class="solution-card reveal">
+            <div class="solution-icon">01</div>
+            <h3 data-en="Steel Structures" data-ua="Металоконструкції">Steel Structures</h3>
+            <p data-en="Fabrication and installation of steel structures for industrial buildings, energy assets and infrastructure projects."
+               data-ua="Виготовлення та монтаж металоконструкцій для промислових будівель, енергетичних активів та інфраструктурних проєктів.">
+              Fabrication and installation of steel structures for industrial buildings, energy assets and infrastructure projects.
+            </p>
+          </article>
+
+          <article class="solution-card reveal">
+            <div class="solution-icon">02</div>
+            <h3 data-en="Industrial Construction" data-ua="Промислове будівництво">Industrial Construction</h3>
+            <p data-en="Civil works, monolithic structures, roofing, facades and installation works for industrial facilities."
+               data-ua="Загальнобудівельні роботи, монолітні конструкції, покрівля, фасади та монтажні роботи для промислових об’єктів.">
+              Civil works, monolithic structures, roofing, facades and installation works for industrial facilities.
+            </p>
+          </article>
+
+          <article class="solution-card reveal">
+            <div class="solution-icon">03</div>
+            <h3 data-en="Reconstruction" data-ua="Реконструкція">Reconstruction</h3>
+            <p data-en="Modernization and reconstruction of operating facilities with controlled quality and minimized downtime."
+               data-ua="Модернізація та реконструкція діючих об’єктів із контрольованою якістю та мінімізацією простоїв.">
+              Modernization and reconstruction of operating facilities with controlled quality and minimized downtime.
+            </p>
+          </article>
+
+          <article class="solution-card reveal">
+            <div class="solution-icon">04</div>
+            <h3 data-en="Infrastructure Protection" data-ua="Захист інфраструктури">Infrastructure Protection</h3>
+            <p data-en="Protective engineering solutions for critical infrastructure, energy facilities and strategic assets."
+               data-ua="Захисні інженерні рішення для критичної інфраструктури, енергетичних об’єктів та стратегічних активів.">
+              Protective engineering solutions for critical infrastructure, energy facilities and strategic assets.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-en="Sectors" data-ua="Сектори">Sectors</p>
+          <h2 data-en="Built for energy, industry and strategic infrastructure"
+              data-ua="Створено для енергетики, промисловості та стратегічної інфраструктури">
+            Built for energy, industry and strategic infrastructure
+          </h2>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-large reveal">
+            <div class="project-content">
+              <b data-en="Energy infrastructure" data-ua="Енергетична інфраструктура">Energy infrastructure</b>
+              <h3 data-en="Power, utility and critical energy facilities"
+                  data-ua="Енергетичні, комунальні та критичні об’єкти">
+                Power, utility and critical energy facilities
+              </h3>
+              <p data-en="Steel structures, reconstruction, protection and construction works for facilities requiring operational resilience."
+                 data-ua="Металоконструкції, реконструкція, захист та будівельні роботи для об’єктів, що потребують операційної стійкості.">
+                Steel structures, reconstruction, protection and construction works for facilities requiring operational resilience.
+              </p>
+            </div>
+          </article>
+
+          <div class="project-side">
+            <article class="project-small ps1 reveal">
+              <div class="project-content">
+                <b data-en="Heavy industry" data-ua="Важка промисловість">Heavy industry</b>
+                <h3 data-en="Industrial plants" data-ua="Промислові підприємства">Industrial plants</h3>
+                <p data-en="Construction and modernization of production and metallurgical facilities."
+                   data-ua="Будівництво та модернізація виробничих і металургійних об’єктів.">
+                  Construction and modernization of production and metallurgical facilities.
+                </p>
+              </div>
+            </article>
+
+            <article class="project-small ps2 reveal">
+              <div class="project-content">
+                <b data-en="Strategic assets" data-ua="Стратегічні активи">Strategic assets</b>
+                <h3 data-en="Protected infrastructure" data-ua="Захищена інфраструктура">Protected infrastructure</h3>
+                <p data-en="Engineering solutions for increased safety, continuity and resilience."
+                   data-ua="Інженерні рішення для підвищеної безпеки, безперервності та стійкості.">
+                  Engineering solutions for increased safety, continuity and resilience.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-en="Process" data-ua="Процес">Process</p>
+          <h2 data-en="A controlled path from concept to execution"
+              data-ua="Керований шлях від концепції до виконання">
+            A controlled path from concept to execution
+          </h2>
+        </div>
+
+        <div class="process-grid">
+          <div class="step reveal">
+            <b>01</b>
+            <h3 data-en="Assessment" data-ua="Оцінка">Assessment</h3>
+            <p data-en="Technical review, scope definition and risk analysis."
+               data-ua="Технічний аналіз, визначення обсягу та оцінка ризиків.">
+              Technical review, scope definition and risk analysis.
+            </p>
+          </div>
+          <div class="step reveal">
+            <b>02</b>
+            <h3 data-en="Engineering" data-ua="Інжиніринг">Engineering</h3>
+            <p data-en="Technical solutions, coordination and documentation."
+               data-ua="Технічні рішення, координація та документація.">
+              Technical solutions, coordination and documentation.
+            </p>
+          </div>
+          <div class="step reveal">
+            <b>03</b>
+            <h3 data-en="Procurement" data-ua="Закупівлі">Procurement</h3>
+            <p data-en="Materials, equipment, logistics and cost control."
+               data-ua="Матеріали, обладнання, логістика та контроль вартості.">
+              Materials, equipment, logistics and cost control.
+            </p>
+          </div>
+          <div class="step reveal">
+            <b>04</b>
+            <h3 data-en="Fabrication" data-ua="Виготовлення">Fabrication</h3>
+            <p data-en="Production, quality control and preparation for site works."
+               data-ua="Виробництво, контроль якості та підготовка до робіт на об’єкті.">
+              Production, quality control and preparation for site works.
+            </p>
+          </div>
+          <div class="step reveal">
+            <b>05</b>
+            <h3 data-en="Installation" data-ua="Монтаж">Installation</h3>
+            <p data-en="Site execution, supervision and commissioning support."
+               data-ua="Виконання робіт, нагляд та підтримка введення в експлуатацію.">
+              Site execution, supervision and commissioning support.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="capabilities">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-en="Capabilities" data-ua="Можливості">Capabilities</p>
+          <h2 data-en="What makes the delivery model strong"
+              data-ua="Що робить модель реалізації сильною">
+            What makes the delivery model strong
+          </h2>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap reveal">
+            <h3 data-en="Technical coordination" data-ua="Технічна координація">Technical coordination</h3>
+            <p data-en="A practical engineering approach that connects project intent, construction logic and site reality."
+               data-ua="Практичний інженерний підхід, який поєднує задум проєкту, логіку будівництва та реальність майданчика.">
+              A practical engineering approach that connects project intent, construction logic and site reality.
+            </p>
+          </article>
+          <article class="cap reveal">
+            <h3 data-en="Controlled quality" data-ua="Контрольована якість">Controlled quality</h3>
+            <p data-en="Clear execution discipline, material control and documented quality checkpoints."
+               data-ua="Чітка дисципліна виконання, контроль матеріалів та документовані точки перевірки якості.">
+              Clear execution discipline, material control and documented quality checkpoints.
+            </p>
+          </article>
+          <article class="cap reveal">
+            <h3 data-en="Reliable execution" data-ua="Надійне виконання">Reliable execution</h3>
+            <p data-en="A management model focused on safety, deadlines, responsibility and predictable project delivery."
+               data-ua="Модель управління, орієнтована на безпеку, строки, відповідальність та прогнозовану реалізацію проєктів.">
+              A management model focused on safety, deadlines, responsibility and predictable project delivery.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-wrap">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="contact-main">
+            <p class="eyebrow" data-en="Contact" data-ua="Контакти">Contact</p>
+            <h2 data-en="Let’s discuss your industrial project"
+                data-ua="Обговоримо ваш промисловий проєкт">
+              Let’s discuss your industrial project
+            </h2>
+            <p data-en="Send a request and our team will clarify technical requirements, project scope, schedule and cooperation format."
+               data-ua="Надішліть запит, і наша команда уточнить технічні вимоги, обсяг проєкту, строки та формат співпраці.">
+              Send a request and our team will clarify technical requirements, project scope, schedule and cooperation format.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="mailto:info@sp-metalinvest.com" data-en="Send request →" data-ua="Надіслати запит →">Send request →</a>
+              <a class="btn glass" href="#company" data-en="Company profile" data-ua="Профіль компанії">Company profile</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-row">
+              <b data-en="Company" data-ua="Компанія">Company</b>
+              <span data-en="SP METALINVEST" data-ua="СП МЕТАЛІНВЕСТ">SP METALINVEST</span>
+            </div>
+            <div class="contact-row">
+              <b data-en="Director" data-ua="Директор">Director</b>
+              <span data-en="Viacheslav Kovalchuk" data-ua="Ковальчук Вячеслав">Viacheslav Kovalchuk</span>
+            </div>
+            <div class="contact-row">
+              <b>Email</b>
+              <span>info@sp-metalinvest.com</span>
+            </div>
+            <div class="contact-row">
+              <b data-en="Region" data-ua="Регіон">Region</b>
+              <span data-en="UAE / Ukraine" data-ua="ОАЕ / Україна">UAE / Ukraine</span>
+            </div>
+            <a class="btn primary" href="mailto:info@sp-metalinvest.com" data-en="Contact us" data-ua="Зв’язатися">Contact us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <b data-en="SP METALINVEST" data-ua="СП МЕТАЛІНВЕСТ">SP METALINVEST</b>
+        <p data-en="Engineering & Construction" data-ua="Інжиніринг та будівництво">Engineering & Construction</p>
+      </div>
+      <p data-en="Steel structures · Reconstruction · Infrastructure solutions"
+         data-ua="Металоконструкції · Реконструкція · Інфраструктурні рішення">
+        Steel structures · Reconstruction · Infrastructure solutions
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const preloader = document.querySelector('.preloader');
+    window.addEventListener('load', () => {
+      setTimeout(() => preloader.classList.add('hide'), 550);
+    });
+
+    const buttons = document.querySelectorAll('[data-set-lang]');
+    const translatable = document.querySelectorAll('[data-en][data-ua]');
+
+    function setLanguage(lang) {
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang === 'ua' ? 'uk' : 'en';
+
+      translatable.forEach(el => {
+        const value = el.dataset[lang];
+        if (value) el.textContent = value;
+      });
+
+      buttons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setLang === lang);
+      });
+
+      localStorage.setItem('sp_metalinvest_lang', lang);
+    }
+
+    buttons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.setLang)));
+    setLanguage(localStorage.getItem('sp_metalinvest_lang') || 'en');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const burger = document.querySelector('.burger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    burger.addEventListener('click', () => mobileMenu.classList.toggle('show'));
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.remove('show'));
+    });
+  </script>
+</body>
+</html>
